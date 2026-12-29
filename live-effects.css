@@ -28,3 +28,28 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#44208022,transparent 34
 @keyframes ticker-glow{from{text-shadow:0 0 0 #a477ff00}to{text-shadow:0 0 14px #a477ff66}}
 @media(max-width:650px){.hero-art .orbit{animation-duration:25s}.hero-card:hover,.experience-card:hover,.skill-panel:hover,.work-category:hover,.learning-list article:hover,.cert-list article:hover,.result-highlight:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Animated core-skills orbit in the hero */
+.skill-orbit-art{height:480px;overflow:visible}
+.skill-orbit{position:absolute;border:1px solid #a477ff38;border-radius:50%;pointer-events:none}
+.skill-orbit.orbit-one{width:390px;height:390px;animation:orbit-spin 32s linear infinite}
+.skill-orbit.orbit-two{width:300px;height:300px;border-style:dashed;border-color:#78e69a38;animation:orbit-spin 24s linear infinite reverse}
+.skill-orbit.orbit-three{width:465px;height:465px;border-color:#ffffff17;animation:orbit-spin 45s linear infinite}
+.skill-orbit-center{position:relative;z-index:2;width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;background:radial-gradient(circle at 35% 25%,#3a2376,#151038 72%);border:1px solid #a477ff99;box-shadow:0 0 35px #8b42ff35,inset 0 0 28px #8b42ff20}
+.skill-orbit-center strong{font:700 22px/1.08 "Space Grotesk";letter-spacing:-.04em;color:#fff}
+.skill-orbit-center small{font-size:7px;letter-spacing:.15em;color:#bcb3d4}
+.orbit-center-kicker{font-size:7px;letter-spacing:.2em;color:#78e69a;font-weight:700}
+.skill-orbit-track{position:absolute;inset:0;z-index:3;animation:orbit-spin 36s linear infinite}
+.orbit-skill{position:absolute;min-width:82px;padding:10px 12px;text-align:center;border:1px solid #a477ff66;border-radius:6px;background:#17133fee;box-shadow:0 9px 30px #0006;color:#f6f2ff;font:700 9px/1.35 "DM Sans";letter-spacing:.08em;animation:orbit-counter 36s linear infinite;backdrop-filter:blur(8px)}
+.orbit-skill:before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:#78e69a;margin:0 auto 5px;box-shadow:0 0 10px #78e69a}
+.skill-seo{top:4%;left:calc(50% - 44px)}
+.skill-aeo{top:17%;right:3%}
+.skill-web{top:43%;right:-2%}
+.skill-social{bottom:15%;right:9%}
+.skill-content{bottom:2%;left:calc(50% - 50px)}
+.skill-analytics{bottom:17%;left:3%}
+.skill-ai{top:42%;left:-3%}
+.skill-ads{top:16%;left:7%}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes orbit-counter{to{transform:rotate(-360deg)}}
+@media(max-width:650px){.skill-orbit-art{height:390px;margin-top:12px}.skill-orbit.orbit-one{width:290px;height:290px}.skill-orbit.orbit-two{width:225px;height:225px}.skill-orbit.orbit-three{width:345px;height:345px}.skill-orbit-center{width:145px;height:145px}.skill-orbit-center strong{font-size:17px}.orbit-skill{min-width:68px;padding:8px 8px;font-size:7px}.skill-web{right:-1%}.skill-ai{left:-1%}}
