@@ -14,3 +14,67 @@
 .resume-pending{opacity:.65;cursor:not-allowed;user-select:none}
 @media(max-width:950px){.work-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.work-categories{grid-template-columns:1fr}.work-category{min-height:170px}}
+
+
+/* FINAL HERO ORBIT — robust visible layout */
+.hero .hero-art.skill-orbit-art{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;width:100%!important;max-width:550px!important;
+ height:440px!important;min-height:440px!important;margin:12px auto!important;
+ overflow:visible!important;visibility:visible!important;opacity:1!important;
+}
+.hero .skill-orbit-art .skill-orbit{
+ display:block!important;position:absolute!important;top:50%!important;left:50%!important;
+ border:1px solid rgba(164,119,255,.36)!important;border-radius:50%!important;
+ transform:translate(-50%,-50%)!important;visibility:visible!important;opacity:1!important;
+}
+.hero .skill-orbit-art .orbit-one{width:300px!important;height:300px!important}
+.hero .skill-orbit-art .orbit-two{width:245px!important;height:245px!important;border-style:dashed!important;border-color:#78e69a55!important}
+.hero .skill-orbit-art .orbit-three{width:365px!important;height:365px!important;border-color:#ffffff25!important}
+.hero .skill-orbit-art .skill-orbit-center{
+ display:flex!important;position:relative!important;z-index:4!important;
+ width:150px!important;height:150px!important;flex-shrink:0!important;border-radius:50%!important;
+ background:radial-gradient(circle at 35% 25%,#49258c,#151038 72%)!important;
+ border:1px solid #b18cff!important;box-shadow:0 0 42px #8b42ff66!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ text-align:center!important;gap:8px!important;visibility:visible!important;opacity:1!important;
+}
+.hero .skill-orbit-art .skill-orbit-center strong{font:700 18px/1.1 "Space Grotesk"!important;color:#fff!important;text-align:center!important}
+.hero .skill-orbit-art .skill-orbit-center small{font-size:7px!important;letter-spacing:.12em!important;color:#d0c5ee!important}
+.hero .skill-orbit-art .orbit-center-kicker{font-size:7px!important;letter-spacing:.17em!important;color:#78e69a!important}
+.hero .skill-orbit-art .skill-orbit-track{
+ display:block!important;position:absolute!important;inset:0!important;z-index:5!important;
+ animation:hero-skill-spin 36s linear infinite!important;visibility:visible!important;opacity:1!important;
+}
+.hero .skill-orbit-art .orbit-skill{
+ display:block!important;position:absolute!important;min-width:90px!important;padding:9px 10px!important;
+ border:1px solid #a477ff!important;border-radius:5px!important;background:#21164f!important;
+ color:#fff!important;text-align:center!important;font:700 9px/1.3 "DM Sans"!important;
+ letter-spacing:.04em!important;box-shadow:0 8px 24px #0009!important;
+ animation:hero-skill-counter 36s linear infinite!important;visibility:visible!important;opacity:1!important;
+}
+.hero .skill-orbit-art .orbit-skill:before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:#78e69a;margin:0 auto 5px}
+.hero .skill-orbit-art .skill-seo{top:5%!important;left:calc(50% - 45px)!important}
+.hero .skill-orbit-art .skill-aeo{top:20%!important;right:1%!important}
+.hero .skill-orbit-art .skill-web{top:46%!important;right:-1%!important}
+.hero .skill-orbit-art .skill-social{bottom:14%!important;right:7%!important}
+.hero .skill-orbit-art .skill-content{bottom:1%!important;left:calc(50% - 52px)!important}
+.hero .skill-orbit-art .skill-analytics{bottom:14%!important;left:5%!important}
+.hero .skill-orbit-art .skill-ai{top:46%!important;left:-1%!important}
+.hero .skill-orbit-art .skill-ads{top:20%!important;left:1%!important}
+@keyframes hero-skill-spin{to{transform:rotate(360deg)}}
+@keyframes hero-skill-counter{to{transform:rotate(-360deg)}}
+@media(max-width:650px){
+ .hero .hero-art.skill-orbit-art{height:390px!important;min-height:390px!important;width:100%!important;margin:20px auto 10px!important}
+ .hero .skill-orbit-art .orbit-one{width:260px!important;height:260px!important}
+ .hero .skill-orbit-art .orbit-two{width:210px!important;height:210px!important}
+ .hero .skill-orbit-art .orbit-three{width:320px!important;height:320px!important}
+ .hero .skill-orbit-art .skill-orbit-center{width:128px!important;height:128px!important}
+ .hero .skill-orbit-art .skill-orbit-center strong{font-size:15px!important}
+ .hero .skill-orbit-art .orbit-skill{min-width:76px!important;padding:7px 6px!important;font-size:7px!important}
+ .hero .skill-orbit-art .skill-web{right:0!important}
+ .hero .skill-orbit-art .skill-ai{left:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .skill-orbit-art .skill-orbit-track,.hero .skill-orbit-art .orbit-skill{animation:none!important}
+}
