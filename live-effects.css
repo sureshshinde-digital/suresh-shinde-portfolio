@@ -1,0 +1,30 @@
+/* Subtle live visual layer: motion, glow and depth without changing the existing layout */
+:root{--live-violet:#a477ff;--live-green:#78e69a}
+body{background-image:radial-gradient(ellipse at 12% 8%,#44208022,transparent 34%),radial-gradient(ellipse at 88% 28%,#172e6822,transparent 32%)}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#9b68ff0b 48%,transparent 75%);background-size:220% 100%;animation:ambient-sweep 13s ease-in-out infinite}
+.hero-art .orbit{animation:orbit-drift 18s ease-in-out infinite}
+.hero-art .orbit-two{animation-direction:reverse;animation-duration:23s}
+.hero-center{animation:center-glow 5s ease-in-out infinite}
+.center-ring{position:relative;box-shadow:0 0 28px #8b42ff55;animation:ring-breathe 4s ease-in-out infinite}
+.hero-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.hero-card:hover{transform:translateY(-7px) rotate(0);border-color:#a477ff88;box-shadow:0 24px 70px #5d2bb344}
+.pulse{animation:pulse-live 2s ease-out infinite}
+.ticker div{animation:ticker-glow 5s ease-in-out infinite alternate}
+.experience-card,.skill-panel,.work-category,.learning-list article,.cert-list article,.result-highlight{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.experience-card:hover,.skill-panel:hover,.work-category:hover,.learning-list article:hover,.cert-list article:hover,.result-highlight:hover{transform:translateY(-4px);border-color:#a477ff66;box-shadow:0 18px 45px #0004}
+.button-primary{position:relative;overflow:hidden}
+.button-primary:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:25%;transform:rotate(22deg);background:#ffffff35;filter:blur(8px);transition:left .65s ease}
+.button-primary:hover:after{left:125%}
+.gallery-card{transition:border-color .3s ease,box-shadow .3s ease}
+.gallery-card:hover{border-color:#a477ff99;box-shadow:0 12px 35px #8b42ff22}
+.site-header{transition:background .3s ease,border-color .3s ease}
+.nav a{transition:color .2s ease}
+@keyframes ambient-sweep{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes orbit-drift{0%,100%{transform:rotate(-25deg) translateY(0)}50%{transform:rotate(-18deg) translateY(-9px)}}
+@keyframes center-glow{0%,100%{box-shadow:0 0 55px #8b42ff12}50%{box-shadow:0 0 95px #8b42ff35}}
+@keyframes ring-breathe{0%,100%{box-shadow:0 0 18px #8b42ff35}50%{box-shadow:0 0 38px #8b42ff88}}
+@keyframes pulse-live{0%{box-shadow:0 0 0 0 #78e69a55}70%{box-shadow:0 0 0 8px #78e69a00}100%{box-shadow:0 0 0 0 #78e69a00}}
+@keyframes ticker-glow{from{text-shadow:0 0 0 #a477ff00}to{text-shadow:0 0 14px #a477ff66}}
+@media(max-width:650px){.hero-art .orbit{animation-duration:25s}.hero-card:hover,.experience-card:hover,.skill-panel:hover,.work-category:hover,.learning-list article:hover,.cert-list article:hover,.result-highlight:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
